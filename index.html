@@ -129,11 +129,58 @@ button,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;c
 'use strict';
 // AVA v0.1: standalone local prototype; no API calls, server, saved data or AI model.
 const QUESTIONS = [
-  {base:'To begin, tell me a little about your organisation and your role.', hint:'A short introduction helps Ava understand your context.', follow:a=>/team|manage|lead/i.test(a)?'Which teams do you work with most closely?':'Which part of your role do you spend the most time on?'},
-  {base:'What is the biggest challenge your team is facing right now?',hint:'Think about a problem that has a meaningful impact on your work.',follow:a=>/cost|budget|spend|profit|financial/i.test(a)?'Where do you see the biggest opportunities to reduce costs without compromising results?':/customer|client|sales|revenue/i.test(a)?'What are your customers or clients telling you about this challenge?':'What makes that challenge particularly difficult to solve today?'},
-  {base:'How are you currently trying to address that challenge?',hint:'Share initiatives, methods, or approaches you have already tried.',follow:a=>/technology|software|system|data|automati|digital|ai\b/i.test(a)?'What is getting in the way of your existing technology or data working better?':'What have you tried that has worked, and what has not?'},
-  {base:'Imagine things go well. What does success look like in six months?',hint:'Describe a measurable or observable improvement.',follow:a=>/metric|kpi|measure|number|percent|target/i.test(a)?'Which metric would give you the earliest evidence that the change is working?':'What is one measurable signal that would tell you you are on the right track?'},
-  {base:'If you could change just one thing tomorrow, what would you prioritise?',hint:'Be specific about the action you would take first.',follow:a=>/people|team|training|hire|staff|culture/i.test(a)?'Who would you need to involve to make that people-focused change stick?':'What is the first practical step you could take to make that change happen?'}
+  {
+    base: 'Based on your experience, why do M&A integrations most often fail to deliver their expected value?',
+    hint: 'Consider common pitfalls, execution challenges, and lessons learned from previous integrations.',
+    follow: a =>
+      /people|culture|leadership|talent|employee|change/i.test(a)
+        ? 'What practical actions have you seen work best to overcome these people and leadership challenges?'
+        : /technology|system|data|IT|digital/i.test(a)
+        ? 'What technology or systems integration mistakes should organizations prioritize avoiding?'
+        : 'Can you share a specific example or lesson learned that illustrates this challenge?'
+  },
+  {
+    base: 'What are the most effective tools, approaches, or playbooks for successfully executing an M&A integration?',
+    hint: 'Think about proven methodologies, Day 1 priorities, governance mechanisms, and approaches that accelerate value realization.',
+    follow: a =>
+      /synerg|cost|financial|saving|value/i.test(a)
+        ? 'How can organizations move beyond financial targets to ensure these synergies translate into sustainable operational improvements?'
+        : /governance|PMO|decision|accountability|planning/i.test(a)
+        ? 'How can these mechanisms be implemented without creating excessive integration bureaucracy?'
+        : 'Which elements of this approach would you consider essential from Day 1, and why?'
+  },
+  {
+    base: 'How can organizations align leadership, people, technology, and operations during integration without creating unnecessary bureaucracy?',
+    hint: 'Consider cross-functional collaboration, operating model alignment, and how to mobilize the organization effectively.',
+    follow: a =>
+      /leadership|executive|governance|decision|accountability/i.test(a)
+        ? 'What specific leadership behaviors or decision-making mechanisms are most important to make this alignment successful?'
+        : /culture|employee|talent|people|communication/i.test(a)
+        ? 'How can leaders mobilize employees and build commitment without treating integration as a standalone change management project?'
+        : 'How can legal, finance, IT, and business teams work together as one integration engine in practice?'
+  },
+  {
+    base: 'Where do you see the greatest opportunities for AI to accelerate M&A integration and improve value creation?',
+    hint: 'Consider AI applications across due diligence, integration planning, operational efficiency, technology, and future operating models.',
+    follow: a =>
+      /data|system|technology|IT|platform|automation/i.test(a)
+        ? 'What would be needed to implement this AI application successfully, and what measurable benefits could it deliver?'
+        : /people|talent|workforce|productivity|resource/i.test(a)
+        ? 'How could AI fundamentally change resource allocation, workforce productivity, or the future operating model?'
+        : 'Can you describe a practical AI use case that could materially improve the speed, cost, or effectiveness of integration?'
+  },
+  {
+    base: 'What are the most important messages, examples, or frameworks we should include in our M&A integration workshop and conference materials?',
+    hint: 'Think about the 80-minute interactive workshop, practical takeaways for participants, and compelling content for the conference booth.',
+    follow: a =>
+      /case|example|client|project|experience|story/i.test(a)
+        ? 'Is there a specific case or experience we could use, with appropriate anonymization, to make this message more tangible?'
+        : /framework|tool|playbook|method|model/i.test(a)
+        ? 'How would you recommend presenting this framework or tool so participants can immediately apply it?'
+        : /interactive|exercise|discussion|poll|workshop/i.test(a)
+        ? 'What specific interactive activity would make this topic most engaging and valuable for participants?'
+        : 'If participants remember only one key takeaway from our session, what should it be, and what supporting material would reinforce it?'
+  }
 ];
 const $ = id=>document.getElementById(id);
 const state = {started:false,complete:false,baseIndex:0,followup:false,lastPrompt:'',messages:[],answers:[],voiceEnabled:true,recognising:false,speaking:false,elapsed:0,timerHandle:null,recognition:null,speechId:0,startedAt:null,endedAt:null};
