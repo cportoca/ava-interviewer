@@ -170,16 +170,38 @@ const QUESTIONS = [
         : 'Can you describe a practical AI use case that could materially improve the speed, cost, or effectiveness of integration?'
   },
   {
-    base: 'What are the most important messages, examples, or frameworks we should include in our M&A integration workshop and conference materials?',
-    hint: 'Think about the 80-minute interactive workshop, practical takeaways for participants, and compelling content for the conference booth.',
+    base: 'What are the most important messages, examples, or frameworks we should include in our M&A integration workshop?',
+    hint: 'Think about differentiated perspectives, practical takeaways for participants, relevant ADL experience, and compelling frameworks that showcase our transformation expertise.',
     follow: a =>
       /case|example|client|project|experience|story/i.test(a)
         ? 'Is there a specific case or experience we could use, with appropriate anonymization, to make this message more tangible?'
         : /framework|tool|playbook|method|model/i.test(a)
         ? 'How would you recommend presenting this framework or tool so participants can immediately apply it?'
-        : /interactive|exercise|discussion|poll|workshop/i.test(a)
-        ? 'What specific interactive activity would make this topic most engaging and valuable for participants?'
-        : 'If participants remember only one key takeaway from our session, what should it be, and what supporting material would reinforce it?'
+        : 'If participants remember only one key takeaway from our session, what should it be, and what supporting content would reinforce it?'
+  },
+  {
+    base: 'How would you structure the 80-minute M&A integration workshop to maximize participant engagement and deliver practical value?',
+    hint: 'Building on our last team discussion, consider the possibility of a roundtable setup, with a 20–30-minute presentation followed by smaller group discussions or activities, facilitated by ADL team members at each table. Think about potential exercises, discussion topics, and supporting materials.',
+    follow: a =>
+      /slide|print|material|worksheet|template|handout|workbook/i.test(a)
+        ? 'What additional slides, printed materials, worksheets, or templates would we need to develop to make this format effective?'
+        : /facilitat|moderator|roundtable|timing|structure|report.back|debrief/i.test(a)
+        ? 'How should ADL team members facilitate each table, and how could we bring the different groups together to share their insights?'
+        : /exercise|case.study|discussion|activity|activities|breakout|scenario|poll|simulation/i.test(a)
+        ? 'What specific exercise, case study, or discussion topic would you recommend for the breakout groups, and what should participants take away from it?'
+        : 'What would make this workshop more engaging and valuable than a traditional conference presentation?'
+  },
+  {
+    base: 'What materials could we develop or leverage for the conference booth to initiate meaningful conversations with attendees and showcase ADL’s transformation expertise?',
+    hint: 'Consider Lisa’s example from MEMA, where a comprehensive report served as a conversation starter, and Ben’s suggestion of creating a one-pager with QR codes linking to relevant ADL Viewpoints. Think about both existing ADL materials and new content we could develop.',
+    follow: a =>
+      /conversation|engagement|networking|lead.generation|follow.up|potential.client|prospect/i.test(a)
+        ? 'How could we use these materials to initiate conversations with potential clients and create opportunities for follow-up beyond the conference?'
+        : /new|develop|creat|one.pager|diagnostic|assessment|brochure|white.paper/i.test(a)
+        ? 'If we were to develop a dedicated report, one-pager, diagnostic, or other takeaway, what should it cover to differentiate ADL from other consulting firms?'
+        : /existing|viewpoint|publication|report|framework|case.study|article|QR.code|research/i.test(a)
+        ? 'Are there specific ADL Viewpoints, reports, frameworks, or case studies that we should leverage, and how could we package them effectively?'
+        : 'If we could develop only one new piece of material for the booth, what would you recommend and why?'
   }
 ];
 const $ = id=>document.getElementById(id);
