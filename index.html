@@ -135,7 +135,7 @@ const QUESTIONS = [
     follow: a =>
       /people|culture|leadership|talent|employee|change/i.test(a)
         ? 'What practical actions have you seen work best to overcome these people and leadership challenges?'
-        : /technology|system|data|IT|digital/i.test(a)
+        : /technology|system|data|\bIT\b|digital/i.test(a)
         ? 'What technology or systems integration mistakes should organizations prioritize avoiding?'
         : 'Can you share a specific example or lesson learned that illustrates this challenge?'
   },
@@ -163,7 +163,7 @@ const QUESTIONS = [
     base: 'Where do you see the greatest opportunities for AI to accelerate M&A integration and improve value creation?',
     hint: 'Consider AI applications across due diligence, integration planning, operational efficiency, technology, and future operating models.',
     follow: a =>
-      /data|system|technology|IT|platform|automation/i.test(a)
+      /data|system|technology|\bIT\b|platform|automation/i.test(a)
         ? 'What would be needed to implement this AI application successfully, and what measurable benefits could it deliver?'
         : /people|talent|workforce|productivity|resource/i.test(a)
         ? 'How could AI fundamentally change resource allocation, workforce productivity, or the future operating model?'
@@ -190,6 +190,20 @@ const QUESTIONS = [
         : /exercise|case.study|discussion|activity|activities|breakout|scenario|poll|simulation/i.test(a)
         ? 'What specific exercise, case study, or discussion topic would you recommend for the breakout groups, and what should participants take away from it?'
         : 'What would make this workshop more engaging and valuable than a traditional conference presentation?'
+  },
+  {
+    base: 'Would you be interested in participating in the M&A integration workshop as part of the ADL team, if needed?',
+    hint: 'Not everyone will be required to participate, and we are simply looking to understand the team’s interest and availability. Please consider whether you would be able to travel and arrive on Sunday if needed, as well as whether you would be interested in presenting, facilitating a roundtable, or supporting workshop preparation.',
+    follow: a =>
+      /^\s*no[.!]?\s*$|no thanks|not interested|prefer not to participate|prefer not to attend|would rather not participate|do not wish to participate/i.test(a)
+        ? 'Thank you for clarifying. Is there any additional input you would like to share as we finalize the workshop?'
+        : /cannot travel|can['’]t travel|unable to travel|cannot attend|can['’]t attend|unable to attend|cannot arrive|can['’]t arrive|unable to arrive|not available|unavailable|scheduling conflict|prior commitment|travel constraint|travel restriction|family commitment|arrive on monday|arrive monday|sunday.{0,35}(difficult|not possible|unavailable|won['’]t work)|(?:only|earliest).{0,25}monday/i.test(a)
+        ? 'Would an alternative arrival time or supporting workshop preparation remotely be feasible, or would you prefer not to participate this time?'
+        : /not sure|uncertain|undecided|maybe|depends|potentially|need to check|need to confirm|tentative/i.test(a)
+        ? 'Are there any scheduling, travel, or other considerations that would influence your ability or interest in participating?'
+        : /\byes\b|interested|happy to|would love to|willing|available|facilitat|presenting|support/i.test(a)
+        ? 'Would you be able to travel and arrive on Sunday if needed, and what role would you be most comfortable taking during the workshop?'
+        : 'Are there any scheduling, travel, or other considerations that would influence your ability or interest in participating?'
   },
   {
     base: 'What materials could we develop or leverage for the conference booth to initiate meaningful conversations with attendees and showcase ADL’s transformation expertise?',
